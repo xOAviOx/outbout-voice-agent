@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+/*
+  Premium dark theme. Tailwind v4 reads design tokens from @theme and exposes
+  them as utilities (bg-surface, text-muted, etc.). We keep a tight, intentional
+  palette — near-black canvas, a single warm accent, status colours.
+*/
+@theme {
+  --color-canvas: #0a0b0f;
+  --color-surface: #111319;
+  --color-surface-2: #161922;
+  --color-border: #232733;
+  --color-border-strong: #2f3442;
+
+  --color-ink: #f3f5f9;
+  --color-muted: #9aa3b2;
+  --color-faint: #5b6473;
+
+  --color-accent: #6d6bff;
+  --color-accent-soft: #1c1d3a;
+
+  --color-hot: #ff5a6e;
+  --color-warm: #ffb454;
+  --color-cold: #56b6ff;
+  --color-success: #43d6a0;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --radius-card: 16px;
+}
+
+* {
+  border-color: var(--color-border);
+}
+
+html,
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Subtle ambient gradient behind the app shell. */
+body {
+  background-image:
+    radial-gradient(60rem 40rem at 80% -10%, rgba(109, 107, 255, 0.10), transparent 60%),
+    radial-gradient(50rem 40rem at -10% 10%, rgba(67, 214, 160, 0.06), transparent 55%);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: white;
+}
+
+/* Slim, dark scrollbars to match the surface. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-strong) transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(255, 90, 110, 0.45); }
+  70% { box-shadow: 0 0 0 7px rgba(255, 90, 110, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 90, 110, 0); }
+}
+.animate-pulse-ring {
+  animation: pulse-ring 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}

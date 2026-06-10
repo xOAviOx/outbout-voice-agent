@@ -1,0 +1,16 @@
+# LiveKit Agents 1.x + the plugins this worker uses.
+# Extras pull in the matching plugin packages (deepgram, elevenlabs, cartesia,
+# google, openai, silero VAD, and the contextual turn-detector model).
+livekit-agents[deepgram,elevenlabs,cartesia,google,openai,silero,turn-detector]>=1.0,<2
+
+# Telephony noise cancellation for SIP (optional; used on LiveKit Cloud).
+livekit-plugins-noise-cancellation>=0.2
+
+# Direct SDKs used by the final scoring pass (the plugins above already depend on
+# these, pinned here so scoring.py's direct imports are explicit).
+google-genai>=1.0
+openai>=1.0
+
+# Utilities.
+python-dotenv>=1.0
+httpx>=0.27

@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+agent/.env
+
+# Node / Next
+node_modules/
+.next/
+web/.env
+web/.env.local
+
+# Env
+.env
+*.local
+
+# OS / editor
+.DS_Store
+Thumbs.db
